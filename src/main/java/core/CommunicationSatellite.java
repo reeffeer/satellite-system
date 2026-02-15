@@ -13,8 +13,8 @@ public class CommunicationSatellite extends Satellite {
 
     @Override
     public void performMission() {
-        if (isActive) {
-            System.out.println(name + ": Передача данных со скоростью " + bandwidth + " Мбит/сек");
+        if (state.isActive()) {
+            System.out.println(name + ": Передача данных со скоростью " + bandwidth + " Мбит/с");
             sendData(bandwidth);
             consumeBattery(0.05);
         } else {
@@ -23,7 +23,7 @@ public class CommunicationSatellite extends Satellite {
     }
 
     public void sendData(double data) {
-        System.out.println(name + ": Отправил " + data + " Мбит данных.");
+        System.out.println(name + ": Отправил " + data + " Мбит данных!");
     }
 
     @Override
@@ -31,8 +31,8 @@ public class CommunicationSatellite extends Satellite {
         return "CommunicationSatellite{" +
                 "bandwidth=" + bandwidth +
                 ", name='" + name + '\'' +
-                ", isActive=" + isActive +
-                ", batteryLevel=" + batteryLevel +
+                ", state=" + state +
+                ", energy=" + energy +
                 '}';
     }
 }

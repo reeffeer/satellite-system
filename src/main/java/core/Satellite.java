@@ -2,44 +2,50 @@ package core;
 
 import lombok.Getter;
 
+/**
+ * Базовый класс спутника. Управление состоянием и энергией делегировано
+ * SatelliteState и EnergySystem (композиция, SRP).
+ */
 @Getter
 public abstract class Satellite {
-    protected String name;
-    protected boolean isActive;
-    protected double batteryLevel;
+    protected final String name;
+    protected final SatelliteState state;
+    protected final EnergySystem energy;
 
     public Satellite(String name, double batteryLevel) {
         this.name = name;
-        this.isActive = false;
-        this.batteryLevel = Math.max(0.0, Math.min(1.0, batteryLevel));
-        System.out.println("Создан спутник: " + name + " (заряд: " + (int)(batteryLevel * 100) + "%)");
+        this.state = new SatelliteState();
+        this.energy = new EnergySystem(batteryLevel);
+        System.out.println("Создан спутник: " + name + " (" + energy.getBatteryLevel() + ")");
     }
 
-    boolean activate() {
-        if (batteryLevel > 0.2 && !isActive) {
-            isActive = true;
+    public boolean activate() {
+        if (energy.getBatteryLevel() > 0.2 && !state.isActive()) {
+            state.activate();
             System.out.println("✅ " + name + ": Активация успешна");
             return true;
         }
-        System.out.println("\uD83D\uDD34 " + name + ": Ошибка активации (заряд: " + (int)(batteryLevel * 100) + "%)");
+        System.out.println("\uD83D\uDD34 " + name + ": Ошибка активации (заряд: " + (int) (energy.getBatteryLevel() * 100) + "%)");
         return false;
     }
-    void deactivate() {
-        if (isActive) {
-            isActive = false;
+
+    public void deactivate() {
+        if (state.isActive()) {
+            state.deactivate();
             System.out.println("\uD83D\uDFE1 " + name + ": Деактивирован");
         }
     }
+
     protected abstract void performMission();
 
-    void consumeBattery(double energy) {
-        batteryLevel -= energy;
-        if (energy > 0) {
-            batteryLevel = Math.max(0.0, batteryLevel - energy);
-            if (batteryLevel < 0.2 && isActive) {
-                System.out.println("\uD83D\uDD34 НИЗКИЙ ЗАРЯД!" + name + " деактивируется...");
-                deactivate();
-            }
+    /**
+     * Расходует заряд батареи. При низком заряде спутник автоматически деактивируется.
+     */
+    protected void consumeBattery(double amount) {
+        energy.consume(amount);
+        if (energy.hasLowCharge() && state.isActive()) {
+            System.out.println("\uD83D\uDD34 НИЗКИЙ ЗАРЯД! " + name + " деактивируется...");
+            deactivate();
         }
     }
 }

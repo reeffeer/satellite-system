@@ -16,8 +16,8 @@ public class ImagingSatellite extends Satellite {
 
     @Override
     public void performMission() {
-        if (isActive) {
-            System.out.println(name + ": Съемка территории с разрешением " + resolution + " м/пиксель.");
+        if (state.isActive()) {
+            System.out.println(name + ": Съемка территории с разрешением " + resolution + " м/пиксель");
             takePhoto();
             consumeBattery(0.08);
         } else {
@@ -26,20 +26,19 @@ public class ImagingSatellite extends Satellite {
     }
 
     public void takePhoto() {
-        if (isActive) {
+        if (state.isActive()) {
             photosTaken++;
-            System.out.println(name + ": Снимок #" + photosTaken + " сделан.");
+            System.out.println(name + ": Снимок #" + photosTaken + " сделан!");
         }
     }
 
     @Override
     public String toString() {
         return "ImagingSatellite{" +
-                "resolution=" + resolution +
-                ", photosTaken=" + photosTaken +
+                "photosTaken=" + photosTaken +
                 ", name='" + name + '\'' +
-                ", isActive=" + isActive +
-                ", batteryLevel=" + batteryLevel +
+                ", state=" + state +
+                ", energy=" + energy +
                 '}';
     }
 }
