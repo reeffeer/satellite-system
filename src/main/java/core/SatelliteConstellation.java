@@ -12,22 +12,27 @@ public class SatelliteConstellation {
 
     public SatelliteConstellation(String constellationName) {
         this.constellationName = constellationName;
-        System.out.println("Создана спутниковая группа: " + constellationName);
+        System.out.println("Создана спутниковая группировка: " + constellationName);
     }
 
     public void addSatellite(Satellite satellite) {
         if (satellite != null && !satellites.contains(satellite)) {
             satellites.add(satellite);
-            System.out.println(satellite.getName() + " добавлен в группу '" + constellationName + "'.");
+            System.out.println(satellite.getName() + " добавлен в группировку '" + constellationName + "'.");
         }
     }
 
     public void executeAllMissions() {
         System.out.println("ВЫПОЛНЕНИЕ МИССИЙ ГРУППЫ " + constellationName);
-        System.out.println("=️".repeat(50));
+        System.out.println("=".repeat(50));
 
         for (Satellite satellite : satellites) {
             satellite.performMission();
         }
+    }
+
+    @Override
+    public String toString() {
+        return "SatelliteConstellation{constellationName='" + constellationName + "', satellites=" + satellites + "}";
     }
 }

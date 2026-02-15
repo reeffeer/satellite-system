@@ -16,7 +16,7 @@ public abstract class Satellite {
         this.name = name;
         this.state = new SatelliteState();
         this.energy = new EnergySystem(batteryLevel);
-        System.out.println("Создан спутник: " + name + " (заряд: " + (int) (energy.getBatteryLevel() * 100) + "%)");
+        System.out.println("Создан спутник: " + name + " (" + energy.getBatteryLevel() + ")");
     }
 
     public boolean activate() {

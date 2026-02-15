@@ -32,4 +32,9 @@ public class EnergySystem {
     public boolean hasLowCharge() {
         return batteryLevel < 0.2;
     }
+
+    @Override
+    public String toString() {
+        return "EnergySystem{batteryLevel=" + batteryLevel + "}";
+    }
 }
